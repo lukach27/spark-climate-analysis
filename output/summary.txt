@@ -1,0 +1,7 @@
+NOAA GSOD climate analysis - years [2022, 2023, 2024], Spark 4.1.4, master local[*]
+clean records 11,964,865; stations 12,668; consistent stations 7,673
+Warmest year (consistent set of stations): 2024 (13.811 C)   all years: [(2022, 13.066, 2787974, 7673), (2023, 13.52, 2784532, 7673), (2024, 13.811, 2725838, 7673)]
+Top 10 warming countries: [('BELARUS', 0.914), ('MACEDONIA', 0.855), ('KOREA, NORTH', 0.847), ('UKRAINE', 0.796), ('KOREA, SOUTH', 0.754), ('LITHUANIA', 0.743), ('CANADA', 0.723), ('POLAND', 0.702), ('MOLDOVA', 0.685), ('MALI', 0.683)]
+Top 10 cooling countries: [('ANTARCTICA', -0.462), ('ICELAND', -0.308), ('FRANCE', -0.283), ('KYRGYZSTAN', -0.25), ('COOK ISLANDS', -0.233), ('NEW ZEALAND', -0.224), ('NEW CALEDONIA', -0.187), ('URUGUAY', -0.164), ('VANUATU', -0.127), ('TURKMENISTAN', -0.107)]
+Top 10 stations by daily max: [('ABADAN, IR', 'IRAN', '2022-08-05', 53.0), ('BASRAH INTERNATIONAL, IZ', 'IRAQ', '2022-08-04', 52.6), ('ABDALY, KU', 'KUWAIT', '2022-08-05', 52.3), ('SULAIBIYA, KU', 'KUWAIT', '2022-08-07', 52.1), ('JAHRA, KU', 'KUWAIT', '2022-06-06', 52.1), ('SHAHBAZ AB, PK', 'PAKISTAN', '2024-05-26', 52.0), ('HURGHADA INTERNATIONAL, EG', 'EGYPT', '2023-08-27', 52.0), ('BASRAH AIRPORT, IZ', 'IRAQ', '2023-08-24', 52.0), ('AGHAJARI, IR', 'IRAN', '2023-08-02', 52.0), ('AMARAH, IZ', 'IRAQ', '2022-08-05', 51.8)]
+Note: a slope through 3 yearly means indicates a tendency, not a climate trend.

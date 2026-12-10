@@ -1,0 +1,10 @@
+data/
+__pycache__/
+*.pyc
+.venv/
+*.zip
+README.txt
+zarun.txt
+output/run_log.txt
+output/temp_monthly.csv
+REPORT.pdf

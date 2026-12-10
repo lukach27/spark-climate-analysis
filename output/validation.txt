@@ -1,0 +1,66 @@
+== 1. Cleaning: removed / invalid per reason (accumulators, read after the first action) ==
+  missing_gust                      8,768,778
+  missing_latitude                     37,699
+  missing_max                           8,049
+  missing_min                           9,474
+  missing_prcp                        958,712
+  missing_wdsp                        428,053
+  records_ok                       11,964,865
+  removed_header                       36,789
+  unmapped_country                     54,706
+  (Accumulators updated inside transformations can over-count if a task is retried or a partition recomputed; here they were read right after the first count() of the persisted RDD.)
+
+== Plausible ranges after conversion ==
+  temp_c      min=   -81.3  max=    43.3
+  temp_max_c  min=   -80.6  max=    56.0
+  temp_min_c  min=   -82.0  max=    42.0
+  precip_mm   min=     0.0  max=   503.7
+  wind_kmh    min=     0.0  max=   153.5
+  gust_kmh    min=    18.0  max=   198.5
+  days with NOT temp_min <= temp_avg <= temp_max: 0 of 11,964,865 (0.00%)
+
+== Ranking sanity: top 10 daily max BEFORE the spike filter (max > month mean + 20.0 C rejected) ==
+   56.0 C 2024-08-18 SCOTTSBORO MUNICIPAL AIRPORT WORD FIELD, AL US (UNITED STATES) -> rejected/not top
+   56.0 C 2022-06-26 STEVEN A BEAN MUNICIPAL, ME US (UNITED STATES) -> rejected/not top
+   55.4 C 2024-03-04 COFFEE BAY, SF (SOUTH AFRICA) -> rejected/not top
+   55.0 C 2022-02-11 SITEKI, WZ (SWAZILAND) -> rejected/not top
+   54.4 C 2023-06-16 ST GEORGE ISLAND AIRPORT, AK US (UNITED STATES) -> rejected/not top
+   53.9 C 2022-08-07 FORT WORTH NAS, TX US (UNITED STATES) -> rejected/not top
+   53.6 C 2024-12-10 THABAZIMBI, SF (SOUTH AFRICA) -> rejected/not top
+   53.0 C 2022-08-05 ABADAN, IR (IRAN) -> kept
+   52.6 C 2022-08-04 BASRAH INTERNATIONAL, IZ (IRAQ) -> kept
+   52.3 C 2022-08-05 ABDALY, KU (KUWAIT) -> kept
+
+== Coverage per year ==
+  2022: stations=12,319, with >= 300 records=10,220, first=2022-01-01, last=2022-12-31
+  2023: stations=12,311, with >= 300 records=10,286, first=2023-01-01, last=2023-12-31
+  2024: stations=12,159, with >= 300 records=10,362, first=2024-01-01, last=2024-12-31
+  Thresholds: month >= 20 days; year = 12 valid months and >= 300 days; country ranked with >= 3 consistent stations. Consistent stations: 7,673
+
+== Hemisphere: Australia mean temperature by calendar month ==
+  1: 23.7, 2: 23.3, 3: 22.1, 4: 18.7, 5: 15.7, 6: 13.4, 7: 12.8, 8: 14.7, 9: 16.7, 10: 18.8, 11: 20.7, 12: 22.6
+  by local (swapped) season: [('autumn', 18.8), ('spring', 18.7), ('summer', 23.2), ('winter', 13.7)]  -> 'summer' (Dec-Feb) must be the warmest
+
+== Known stations vs public 1991-2020 normals ==
+  08536099999 LISBOA, PO: [(2022, 17.31), (2023, 17.42), (2024, 17.29)]   normal ~17 C (IPMA normals; this station is Lisbon airport, Gago Coutinho)
+  01492099999 OSLO BLINDERN, NO: [(2023, 6.97), (2024, 7.71)]   normal ~7 C (MET Norway, station 18700)
+
+== Country mapping ==
+  unmapped codes: 11
+    UNMAPPED(None): 38,278 records, e.g. ''
+    UNMAPPED(AE): 8,526 records, e.g. 'DUBAI INTERNATIONAL, AE'
+    UNMAPPED(TR): 1,414 records, e.g. 'USAK, TR'
+    UNMAPPED(NN): 1,096 records, e.g. 'PRINCESS JULIANA INTERNATIONAL AIRPORT, NN'
+    UNMAPPED(UC): 1,096 records, e.g. 'HATO INTERNATIONAL AIRPORT, UC'
+    UNMAPPED(XK): 1,086 records, e.g. 'PRISTINA, XK'
+    UNMAPPED(EH): 1,085 records, e.g. 'HASSAN I, EH'
+    UNMAPPED(JP): 1,064 records, e.g. 'TANEGASHIMA, JP'
+    UNMAPPED(RU): 355 records, e.g. 'NOVOKUZNETSK, RU'
+    UNMAPPED(PY): 355 records, e.g. 'ENCARNACION, PY'
+    UNMAPPED(OM): 351 records, e.g. 'SOHAR MAJIS, OM'
+  Spot-check 5 stations (check by hand in country-list.txt):
+    01001099999 'JAN MAYEN NOR NAVY, NO' -> NORWAY
+    16746099999 'SOUDA, GR' -> GREECE
+    47624099999 'MAEBASHI, JA' -> JAPAN
+    71674099999 'FORESTBURG AGCM, CA' -> CANADA
+    78479099999 'PUNTA CANA INTERNATIONAL, DR' -> DOMINICAN REPUBLIC
